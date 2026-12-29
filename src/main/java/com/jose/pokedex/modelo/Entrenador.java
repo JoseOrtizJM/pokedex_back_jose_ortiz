@@ -18,6 +18,9 @@ public class Entrenador {
     @Column(nullable = false, length = 100)
     private String nombre;
 
+    @Column(length = 50)
+    private String sprite;
+
     public Long getId() {
         return id;
     }
@@ -28,5 +31,13 @@ public class Entrenador {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
+    }
+
+    public String getSprite() {
+        return sprite;
+    }
+
+    public void setSprite(String sprite) {
+        this.sprite = sprite;
     }
 }
