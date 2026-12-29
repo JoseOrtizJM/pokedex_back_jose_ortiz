@@ -11,6 +11,7 @@ public record PokemonRespuesta(
         Integer nivel,
         Integer hp,
         LocalDate fechaCaptura,
+        Integer numeroPokedex,
         EntrenadorRespuesta entrenador,
         List<TipoRespuesta> tipos) {
 
@@ -21,6 +22,7 @@ public record PokemonRespuesta(
                 pokemon.getNivel(),
                 pokemon.getHp(),
                 pokemon.getFechaCaptura(),
+                pokemon.getNumeroPokedex(),
                 EntrenadorRespuesta.desde(pokemon.getEntrenador()),
                 pokemon.getTipos().stream().map(TipoRespuesta::desde).toList());
     }

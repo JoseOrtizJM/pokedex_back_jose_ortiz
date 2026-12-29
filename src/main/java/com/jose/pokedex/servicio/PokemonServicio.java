@@ -67,6 +67,7 @@ public class PokemonServicio {
         pokemon.setNivel(datos.nivel());
         pokemon.setHp(datos.hp());
         pokemon.setFechaCaptura(datos.fechaCaptura());
+        pokemon.setNumeroPokedex(datos.numeroPokedex());
         pokemon.setEntrenador(entrenador);
         pokemon.setTipos(buscarTipos(datos.tipoIds()));
 

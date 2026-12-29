@@ -37,6 +37,9 @@ public class Pokemon {
     @Column(name = "fecha_captura")
     private LocalDate fechaCaptura;
 
+    @Column(name = "numero_pokedex")
+    private Integer numeroPokedex;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "entrenador_id", nullable = false)
     private Entrenador entrenador;
@@ -83,6 +86,14 @@ public class Pokemon {
 
     public void setFechaCaptura(LocalDate fechaCaptura) {
         this.fechaCaptura = fechaCaptura;
+    }
+
+    public Integer getNumeroPokedex() {
+        return numeroPokedex;
+    }
+
+    public void setNumeroPokedex(Integer numeroPokedex) {
+        this.numeroPokedex = numeroPokedex;
     }
 
     public Entrenador getEntrenador() {

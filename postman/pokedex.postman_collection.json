@@ -128,7 +128,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"nombre\": \"Gengar\",\n  \"tipoIds\": [\n    14,\n    8\n  ],\n  \"nivel\": 40,\n  \"hp\": 60,\n  \"fechaCaptura\": \"2026-10-31\",\n  \"entrenadorId\": 1\n}",
+          "raw": "{\n  \"nombre\": \"Gengar\",\n  \"tipoIds\": [\n    14,\n    8\n  ],\n  \"nivel\": 40,\n  \"hp\": 60,\n  \"fechaCaptura\": \"2026-10-31\",\n  \"entrenadorId\": 1,\n  \"numeroPokedex\": 94\n}",
           "options": {
             "raw": {
               "language": "json"

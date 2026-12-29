@@ -32,6 +32,10 @@ public record PokemonPeticion(
         @PastOrPresent(message = "La fecha de captura no puede ser futura")
         LocalDate fechaCaptura,
 
+        @Min(value = 1, message = "El número de Pokédex mínimo es 1")
+        @Max(value = 1025, message = "El número de Pokédex máximo es 1025")
+        Integer numeroPokedex,
+
         @NotNull(message = "El entrenador es obligatorio")
         Long entrenadorId) {
 }
