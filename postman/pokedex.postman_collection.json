@@ -1,0 +1,324 @@
+{
+  "info": {
+    "name": "Pokedex API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    },
+    {
+      "key": "pokemonId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Listar Pokémon",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/pokemon",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pokemon"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Listar entrenadores",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/entrenadores",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "entrenadores"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Listar tipos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/tipos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "tipos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Registrar Pokémon",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('pokemonId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/pokemon",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pokemon"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Gengar\",\n  \"tipoIds\": [\n    14,\n    8\n  ],\n  \"nivel\": 40,\n  \"hp\": 60,\n  \"fechaCaptura\": \"2026-10-31\",\n  \"entrenadorId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Editar nivel",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/pokemon/{{pokemonId}}/nivel",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pokemon",
+            "{{pokemonId}}",
+            "nivel"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nivel\": 41\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Eliminar Pokémon",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/pokemon/{{pokemonId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pokemon",
+            "{{pokemonId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Error: datos obligatorios",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/pokemon",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pokemon"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Error: nivel fuera de rango",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/pokemon/1/nivel",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pokemon",
+            "1",
+            "nivel"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nivel\": 101\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Error: no existe",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/pokemon/999999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pokemon",
+            "999999"
+          ]
+        }
+      }
+    }
+  ]
+}
